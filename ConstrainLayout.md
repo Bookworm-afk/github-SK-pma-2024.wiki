@@ -29,3 +29,5 @@ Je ideální pro vytvoření dynamického a responzivního rozložení.
 </androidx.constraintlayout.widget.ConstraintLayout>
 
 ```
+
+TextView je umístěn uprostřed nahoře a tlačítko pod ním, vše je zarovnáno ve středu.
