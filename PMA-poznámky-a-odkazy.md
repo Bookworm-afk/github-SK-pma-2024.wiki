@@ -1,6 +1,6 @@
 Wiki obsahuje stručné vysvětlení a ukázku kódu
 
-[jackpackcompose]()
+[jackpackcompose](https://github.com/Bookworm-afk/github-SK-pma-2024/wiki/jackpackComposse)
 
 [linearlayout]()
 
