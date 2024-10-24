@@ -6,7 +6,7 @@ Automaticky generuje vazby pro každý layout soubor.
 Typově bezpečné přístupování k prvkům v layoutu.
 viewbidning se musí povolit v graddle
 
-`class MainActivity : AppCompatActivity() {
+````class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,4 +18,4 @@ viewbidning se musí povolit v graddle
         binding.textView.text = "Hello, ViewBinding!"
     }
 }
-`
+````
