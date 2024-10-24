@@ -6,8 +6,11 @@ Umožňuje snadno tvořit dynamické uživatelské rozhraní.
 Používá deklarativní syntaxi, což znamená, že popisujete, jak by mělo UI vypadat v závislosti na stavech aplikace.
 
 import androidx.compose.material.*
+
 import androidx.compose.runtime.*
+
 import androidx.compose.ui.tooling.preview.Preview
+
 import androidx.compose.foundation.layout.*
 
 @Composable
