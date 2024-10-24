@@ -32,3 +32,4 @@ Druhá aktivita (SecondActivity):
 
 ```
 XML rozvržení pro obě aktivity (activity_main.xml a activity_second.xml) by mělo obsahovat základní UI, například tlačítko pro přechod na další aktivitu.
+další materiály: https://www.itnetwork.cz/java/android/intenty
