@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.*
 fun Greeting(name: String) {
     Text(text = "Hello, $name!")
 }
-
+/>
 @Preview
 
 @Composable
