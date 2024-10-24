@@ -7,3 +7,5 @@ Wiki obsahuje stručné vysvětlení a ukázku kódu
 [Viewbidning](https://github.com/Bookworm-afk/github-SK-pma-2024/wiki/ViewBinding)
 
 [Toast, Snacbar](https://github.com/Bookworm-afk/github-SK-pma-2024/wiki/Toast_Snackbar)
+
+[MultipleActivities](https://github.com/Bookworm-afk/github-SK-pma-2024/wiki/Multiple-Activities)
