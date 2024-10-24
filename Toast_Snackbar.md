@@ -12,6 +12,7 @@ Toast.makeText(context, "Hello, this is a Toast!", Toast.LENGTH_SHORT).show()
 Ukázka kódu (Snackbar):
 
 Snackbar:
+
 Copy code
 Snackbar.make(view, "This is a Snackbar", Snackbar.LENGTH_LONG)
     .setAction("Undo") {
