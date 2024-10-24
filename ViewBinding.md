@@ -19,3 +19,21 @@ viewbidning se musí povolit v graddle
     }
 }
 ````
+Dá se povolovat dvěma způsoby, já preferuji tento starý způsob:
+````android {
+    ...
+    viewBinding {
+        enabled = true
+    }
+}
+````
+Nový způsob:
+````
+android {
+    ...
+    buildFeatures {
+        viewBinding = true
+    }
+}
+
+````
