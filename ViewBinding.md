@@ -1,1 +1,20 @@
-asdasd
+ViewBinding je technika v Androidu, která umožňuje snadno přistupovat k prvkům UI z kódu pomocí jejich ID. Odstraňuje potřebu metody findViewById.
+
+Důležité informace:
+
+Automaticky generuje vazby pro každý layout soubor.
+Typově bezpečné přístupování k prvkům v layoutu.
+
+`class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Nyní můžete přistupovat k prvkům přímo přes binding
+        binding.textView.text = "Hello, ViewBinding!"
+    }
+}
+`
