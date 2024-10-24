@@ -1,1 +1,1 @@
- 
+ Wiki principů a ukázky kódu
