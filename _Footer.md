@@ -1,1 +1,1 @@
-Jetpack Compose je moderní toolkit pro vytváření uživatelských rozhraní (UI) v Android aplikacích pomocí deklarativního přístupu. Místo používání XML pro definici UI můžete v Compose psát čistý Kotlin kód.
+ 
