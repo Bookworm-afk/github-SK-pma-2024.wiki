@@ -20,10 +20,11 @@ viewbidning se musí povolit v graddle
 }
 ````
 Dá se povolovat dvěma způsoby, já preferuji tento starý způsob:
-````android {
+````
+android {
     ...
     viewBinding {
-        enabled = true
+        enable = true
     }
 }
 ````
