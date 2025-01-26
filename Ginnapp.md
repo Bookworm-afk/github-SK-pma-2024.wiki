@@ -142,3 +142,45 @@ fun fetchWalkingDataFromFirestore(onResult: (List<DogWalkingData>) -> Unit) {
     }
 }
 ```
+
+# StatisticsActivity
+
+**StatisticsActivity** zobrazuje statistiky o aktivitách psa. Tato aktivita je zatím jednoduchá a obsahuje základní UI.
+
+## Funkce:
+- Zobrazení uvítací zprávy.
+- Tlačítko pro spuštění další aktivity (zatím neimplementováno).
+
+## Kódové detaily:
+- Použití `Scaffold` pro základní rozvržení UI.
+- Možnost rozšíření o grafy a další vizualizace statistik.
+
+### Ukázka kódu:
+```kotlin
+Scaffold(
+    modifier = Modifier.fillMaxSize(),
+    content = { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Welcome to Statistics!",
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.padding(bottom = 16.dp)
+            )
+
+            Button(
+                onClick = { /* Future implementation */ },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = "View Graphs")
+            }
+        }
+    }
+)
+```
