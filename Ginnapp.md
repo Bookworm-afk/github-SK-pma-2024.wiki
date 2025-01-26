@@ -63,3 +63,82 @@ auth.signInWithEmailAndPassword(email, password)
             Toast.makeText(this, "Authentication failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
         }
     }
+
+# HomeActivity
+
+**HomeActivity** slouží jako hlavní rozcestník aplikace po přihlášení.
+
+## Funkce:
+- Nabízí tlačítka pro přechod na:
+  - **DogWalkingActivity** (zaznamenávání procházek).
+  - **StatisticsActivity** (zobrazení statistik).
+  - Tlačítko pro ukončení aplikace.
+
+## Kódové detaily:
+- Použití tří tlačítek s různými akcemi:
+  - Přechod na jiné aktivity pomocí `Intent`.
+  - Ukončení aplikace pomocí `finish()`.
+
+### Ukázka kódu:
+```kotlin
+Button(
+    onClick = {
+        val intent = Intent(context, StatisticsActivity::class.java)
+        context.startActivity(intent)
+    },
+    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+) {
+    Text(text = "Statistics")
+}
+```
+# DogWalkingActivity
+
+**DogWalkingActivity** umožňuje zaznamenávat údaje o procházkách psa, včetně data, délky procházky a dalších parametrů.
+
+## Funkce:
+- Výběr data pomocí **CalendarDialog**.
+- Ukládání dat do **Firebase Firestore** (`saveWalkingDataToFirestore`).
+- Načítání uložených dat z Firestore (`fetchWalkingDataFromFirestore`).
+- Zobrazení seznamu záznamů pomocí **LazyColumn**.
+
+## Kódové detaily:
+- Data jsou reprezentována třídou `DogWalkingData`.
+- Použití **Firebase Firestore** k ukládání a načítání záznamů.
+
+### Ukázka struktury dokumentu ve Firestore:
+```json
+{
+  "email": "user@example.com",
+  "date": "2025-01-25",
+  "length": "30 minutes",
+  "pee": true,
+  "poo": false,
+  "done": true
+}
+```
+
+### Ukázka struktury předávání dat do Firestore:
+```kotlin
+fun fetchWalkingDataFromFirestore(onResult: (List<DogWalkingData>) -> Unit) {
+    val auth = FirebaseAuth.getInstance()
+    val userEmail = auth.currentUser?.email
+
+    if (userEmail != null) {
+        val db = FirebaseFirestore.getInstance()
+        db.collection("dogWalking")
+            .whereEqualTo("email", userEmail)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val dataList =
+                    querySnapshot.documents.mapNotNull { document -> document.toObject(DogWalkingData::class.java) }
+                onResult(dataList)
+            }
+            .addOnFailureListener { e ->
+                e.printStackTrace()
+                onResult(emptyList())
+            }
+    } else {
+        onResult(emptyList())
+    }
+}
+```
