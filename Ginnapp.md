@@ -224,3 +224,55 @@ service cloud.firestore {
   }
 }
 ```
+# Implementace Firebase do Android Studia
+Přidání Firebase do Android Studia jsem dělal přes tools > Firebase a dále postupoval podle návodu.
+
+### Závislosti v `build.gradle` (modul app):
+```kotlin
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.google.gms.google.services)
+}
+
+dependencies {
+    implementation(libs.firebase.auth.ktx)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.database)
+}
+```
+
+## Konfigurace AndroidManifest
+Firebase vyžaduje správné nastavení v souboru `AndroidManifest.xml`.
+
+### Ukázka konfigurace v `AndroidManifest.xml`:
+```xml
+<application
+    android:allowBackup="true"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="@xml/backup_rules"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.Ginnapp"
+    tools:targetApi="31">
+    
+    <!-- Hlavní aktivita -->
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Ginnapp">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <!-- Další aktivity -->
+    <activity android:name=".HomeActivity" />
+    <activity android:name=".DogWalkingActivity" />
+    <activity android:name=".StatisticsActivity" />
+</application>
+```
