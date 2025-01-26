@@ -106,39 +106,63 @@ Button(
 - Použití **Firebase Firestore** k ukládání a načítání záznamů.
 
 ### Ukázka struktury dokumentu ve Firestore:
-```json
-{
-  "email": "user@example.com",
-  "date": "2025-01-25",
-  "length": "30 minutes",
-  "pee": true,
-  "poo": false,
-  "done": true
-}
-```
-
-### Ukázka struktury předávání dat do Firestore:
 ```kotlin
-fun fetchWalkingDataFromFirestore(onResult: (List<DogWalkingData>) -> Unit) {
+fun saveWalkingDataToFirestore(selectedDate: LocalDate, context: Context) {
     val auth = FirebaseAuth.getInstance()
     val userEmail = auth.currentUser?.email
 
     if (userEmail != null) {
         val db = FirebaseFirestore.getInstance()
+        val walkingData = hashMapOf(
+            "email" to userEmail,
+            "date" to selectedDate.toString(),
+            "length" to "30 minutes",
+            "pee" to false,
+            "poo" to false,
+            "done" to true
+        )
+
         db.collection("dogWalking")
-            .whereEqualTo("email", userEmail)
-            .get()
-            .addOnSuccessListener { querySnapshot ->
-                val dataList =
-                    querySnapshot.documents.mapNotNull { document -> document.toObject(DogWalkingData::class.java) }
-                onResult(dataList)
+            .add(walkingData)
+            .addOnSuccessListener {
+                Toast.makeText(context, "Walking data saved successfully!", Toast.LENGTH_SHORT).show()
             }
             .addOnFailureListener { e ->
-                e.printStackTrace()
-                onResult(emptyList())
+                Toast.makeText(context, "Failed to save data: ${e.message}", Toast.LENGTH_SHORT).show()
             }
     } else {
-        onResult(emptyList())
+        Toast.makeText(context, "User not authenticated.", Toast.LENGTH_SHORT).show()
+    }
+}
+```
+
+### Ukázka struktury předávání dat do Firestore:
+```kotlin
+fun saveWalkingDataToFirestore(selectedDate: LocalDate, context: Context) {
+    val auth = FirebaseAuth.getInstance()
+    val userEmail = auth.currentUser?.email
+
+    if (userEmail != null) {
+        val db = FirebaseFirestore.getInstance()
+        val walkingData = hashMapOf(
+            "email" to userEmail,
+            "date" to selectedDate.toString(),
+            "length" to "30 minutes",
+            "pee" to false,
+            "poo" to false,
+            "done" to true
+        )
+
+        db.collection("dogWalking")
+            .add(walkingData)
+            .addOnSuccessListener {
+                Toast.makeText(context, "Walking data saved successfully!", Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(context, "Failed to save data: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+    } else {
+        Toast.makeText(context, "User not authenticated.", Toast.LENGTH_SHORT).show()
     }
 }
 ```
@@ -183,4 +207,20 @@ Scaffold(
         }
     }
 )
+```
+# Bezpečnostní pravidla Firestore
+
+Pro zjednodušení přístupu k datům byla nastavena pravidla, která umožňují čtení i zápis všem uživatelům. Tato pravidla jsou vhodná pouze pro aplikace, které nebudou veřejně distribuovány, ale sdíleny pouze s důvěryhodnými osobami.
+
+## Pravidla Firestore:
+```jkotlin
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
 ```
