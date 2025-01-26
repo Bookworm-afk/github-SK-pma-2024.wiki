@@ -63,7 +63,7 @@ auth.signInWithEmailAndPassword(email, password)
             Toast.makeText(this, "Authentication failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
         }
     }
-
+```
 # HomeActivity
 
 **HomeActivity** slouží jako hlavní rozcestník aplikace po přihlášení.
