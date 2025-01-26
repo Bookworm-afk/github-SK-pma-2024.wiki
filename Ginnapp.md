@@ -37,3 +37,29 @@ Projekt je rozdělen do několika hlavních aktivit:
 4. **StatisticsActivity**: Aktivita zobrazující statistiky a přehledy.
 
 Každá aktivita má specifický účel a spolupracuje s Firebase službami.
+
+## MainActivity
+**MainActivity** poskytuje přihlašovací a registrační obrazovku pro uživatele aplikace. Tato aktivita je prvním vstupním bodem aplikace.
+
+### Funkce:
+- Přihlášení uživatele pomocí **Firebase Authentication** (`signInWithEmailAndPassword`).
+- Registrace nového uživatele pomocí **Firebase Authentication** (`createUserWithEmailAndPassword`).
+- Navigace mezi obrazovkami přihlášení a registrace pomocí **Jetpack Navigation**.
+
+### Kódové detaily:
+- Použití `NavHost` pro navigaci mezi obrazovkami přihlášení a registrace.
+- Funkce `loginWithFirebase` a `registerWithFirebase` zajišťují komunikaci s Firebase.
+- Po úspěšném přihlášení nebo registraci je uživatel přesměrován na `HomeActivity`.
+
+#### Ukázka kódu:
+```kotlin
+auth.signInWithEmailAndPassword(email, password)
+    .addOnCompleteListener(this) { task ->
+        if (task.isSuccessful) {
+            val intent = Intent(this, HomeActivity::class.java)
+            startActivity(intent)
+            finish()
+        } else {
+            Toast.makeText(this, "Authentication failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
